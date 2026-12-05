@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090806">
+<title>Mamor Köstlich Airlines — The Art of Travel</title>
+
+<style>
+:root{
+ --gold:#d8b45b;
+ --gold2:#f6e5ad;
+ --black:#080705;
+ --panel:#15120d;
+ --muted:#aaa397;
+ --white:#f8f5ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden
+}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:18px 6%;
+ background:#090806ed;
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #d8b45b55
+}
+.logo{
+ font:24px Georgia,serif;
+ color:var(--gold);
+ letter-spacing:2px
+}
+.logo small{
+ display:block;
+ font:9px Arial;
+ letter-spacing:6px;
+ color:#aaa;
+ margin-top:5px
+}
+nav{display:flex;gap:25px}
+nav a{
+ font-size:12px;
+ color:#ddd5c5;
+ transition:.2s
+}
+nav a:hover{color:var(--gold)}
+
+.gold-btn{
+ display:inline-block;
+ padding:14px 24px;
+ background:linear-gradient(130deg,#f7e7b5,#b68b36);
+ color:#171107;
+ border:0;
+ border-radius:3px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.25s
+}
+.gold-btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 10px 30px #d8b45b55
+}
+
+.hero{
+ min-height:700px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:100px 9%;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 20%,#70542155,transparent 35%),
+ radial-gradient(ellipse at 70% 90%,#44300e66,transparent 40%),
+ linear-gradient(120deg,#080705,#171108 55%,#090806)
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:600px;
+ height:600px;
+ border:1px solid #d8b45b22;
+ border-radius:50%;
+ right:-100px;
+ top:40px;
+ box-shadow:0 0 0 60px #d8b45b08,0 0 0 120px #d8b45b05
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:auto 0 0;
+ height:150px;
+ background:linear-gradient(transparent,var(--black));
+ pointer-events:none
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:680px;
+ animation:appear 1s ease
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:none}
+}
+.eyebrow{
+ font-size:10px;
+ letter-spacing:5px;
+ color:var(--gold);
+ text-transform:uppercase;
+ margin-bottom:22px
+}
+.hero h1{
+ font:normal clamp(52px,8vw,100px)/.98 Georgia,serif;
+ margin-bottom:28px
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ max-width:510px;
+ color:#ddd5c5;
+ line-height:1.9;
+ margin-bottom:34px
+}
+.hero-mark{
+ position:absolute;
+ right:9%;
+ top:50%;
+ transform:translateY(-50%);
+ width:300px;
+ height:300px;
+ border:1px solid #d8b45b66;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#d8b45b22;
+ font:160px Georgia,serif
+}
+
+section{padding:95px 7%}
+.section-head{
+ text-align:center;
+ margin:0 auto 48px;
+ max-width:700px
+}
+.section-head h2{
+ font:normal clamp(34px,5vw,55px) Georgia,serif
+}
+.section-head p{
+ color:var(--muted);
+ line-height:1.8;
+ margin-top:15px
+}
+
+.booking-wrap{
+ position:relative;
+ z-index:5;
+ margin-top:-65px;
+ padding:0 7%
+}
+.booking{
+ background:linear-gradient(135deg,#211b10,#100e0b);
+ border:1px solid #d8b45b88;
+ padding:35px;
+ box-shadow:0 25px 80px #000b
+}
+.booking h2{
+ font:normal 29px Georgia,serif;
+ color:var(--gold);
+ margin-bottom:25px
+}
+.booking-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px
+}
+.field label{
+ display:block;
+ font-size:10px;
+ color:#c5bca9;
+ letter-spacing:2px;
+ margin-bottom:10px
+}
+.field input,.field select{
+ width:100%;
+ padding:15px;
+ background:#090806;
+ color:white;
+ border:1px solid #5a4a2b;
+ border-radius:2px;
+ outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.booking-action{display:flex;align-items:end}
+.booking-action button{width:100%;height:48px}
+
+.destinations{background:#0d0b08}
+.filter-bar{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-bottom:30px
+}
+.filter-bar button{
+ background:#17140f;
+ color:#c8bfae;
+ border:1px solid #59492b;
+ padding:10px 16px;
+ cursor:pointer;
+ font-size:11px;
+ transition:.2s
+}
+.filter-bar button.active,
+.filter-bar button:hover{
+ color:#171107;
+ background:var(--gold);
+ border-color:var(--gold)
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:23px
+}
+.card{
+ background:#17140f;
+ border:1px solid #d8b45b2b;
+ overflow:hidden;
+ transition:.35s;
+ min-width:0
+}
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#d8b45b99;
+ box-shadow:0 18px 40px #0008
+}
+.card-image{
+ height:235px;
+ overflow:hidden;
+ position:relative
+}
+.card-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:.6s
+}
+.card:hover .card-image img{transform:scale(1.07)}
+.photo-credit{
+ background:#100e0b;
+ color:#aaa397;
+ padding:10px 13px;
+ border-top:1px solid #d8b45b33;
+ font-size:10px;
+ line-height:1.8
+}
+.photo-credit a{
+ color:var(--gold);
+ text-decoration:underline
+}
+.card-body{padding:23px}
+.card-body small{
+ color:var(--gold);
+ letter-spacing:2px;
+ font-size:10px
+}
+.card-body h3{
+ font:normal 29px Georgia,serif;
+ margin:12px 0
+}
+.card-body p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ min-height:48px
+}
+.card-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:20px
+}
+.price{font-size:13px;color:var(--gold)}
+.card-bottom button{font-size:11px;padding:10px 13px}
+
+.experience{
+ background:radial-gradient(ellipse at center,#28200e,#090806 70%)
+}
+.experience-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px
+}
+.experience-box{
+ padding:40px 28px;
+ text-align:center;
+ background:#100e0be8;
+ border:1px solid #d8b45b55;
+ transition:.3s
+}
+.experience-box:hover{
+ transform:translateY(-6px);
+ border-color:var(--gold)
+}
+.symbol{
+ font-size:35px;
+ color:var(--gold);
+ margin-bottom:20px
+}
+.experience-box h3{
+ font:normal 26px Georgia,serif;
+ color:var(--gold);
+ margin-bottom:15px
+}
+.experience-box p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.9
+}
+
+.fleet{background:#0d0b08}
+.fleet-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:24px
+}
+.aircraft{
+ background:#17140f;
+ border:1px solid #d8b45b33;
+ overflow:hidden;
+ transition:.3s
+}
+.aircraft:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold)
+}
+.aircraft img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ display:block;
+ transition:.5s
+}
+.aircraft:hover img{transform:scale(1.025)}
+.aircraft-info{padding:25px}
+.aircraft-info small{
+ color:var(--gold);
+ letter-spacing:2px;
+ font-size:10px
+}
+.aircraft-info h3{
+ font:normal 25px Georgia,serif;
+ margin:12px 0
+}
+.aircraft-info p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8
+}
+.specs{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:1px;
+ margin-top:18px
+}
+.fleet-types{
+ margin-top:30px;
+ padding:28px;
+ border:1px solid #d8b45b44;
+ background:#15120c
+}
+.fleet-types h3{
+ font:normal 25px Georgia,serif;
+ color:var(--gold);
+ margin-bottom:18px
+}
+.type-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px
+}
+.type-list span{
+ border:1px solid #59492b;
+ padding:10px 14px;
+ color:#ddd5c5;
+ font-size:12px
+}
+.fleet-note{
+ margin-top:25px;
+ padding:20px;
+ border:1px solid #d8b45b44;
+ color:#aaa397;
+ font-size:12px;
+ line-height:1.9;
+ text-align:center
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+ text-align:center;
+ background:#15120c
+}
+.stat strong{
+ display:block;
+ color:var(--gold);
+ font:normal 45px Georgia,serif
+}
+.stat span{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--muted)
+}
+
+.news-card{
+ max-width:850px;
+ margin:auto;
+ background:#17140f;
+ padding:35px;
+ border-left:2px solid var(--gold)
+}
+.news-card small{color:var(--gold)}
+.news-card h3{
+ font:normal 29px Georgia,serif;
+ margin:15px 0
+}
+.news-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9
+}
+
+footer{
+ padding:60px 7% 25px;
+ background:#080705;
+ border-top:1px solid #d8b45b55
+}
+.footer-top{
+ display:flex;
+ justify-content:space-between;
+ gap:30px;
+ flex-wrap:wrap;
+ margin-bottom:45px
+}
+footer h3{
+ font:normal 23px Georgia,serif;
+ color:var(--gold);
+ margin-bottom:15px
+}
+footer p,footer a{
+ font-size:12px;
+ color:#aaa397;
+ line-height:2
+}
+footer a:hover{color:var(--gold)}
+.footer-bottom{
+ border-top:1px solid #ffffff20;
+ padding-top:20px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ color:#777;
+ font-size:11px
+}
+.legal{
+ font-size:10px;
+ color:#8f8778;
+ line-height:1.9;
+ max-width:900px;
+ margin-top:25px
+}
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:300;
+ background:#000e;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ overflow-y:auto
+}
+.modal-content{
+ width:100%;
+ max-width:650px;
+ background:#15120d;
+ border:1px solid var(--gold);
+ padding:32px;
+ position:relative;
+ margin:auto
+}
+.modal-content h2{
+ font:normal 30px Georgia,serif;
+ color:var(--gold);
+ margin-bottom:18px
+}
+.modal-content input,.modal-content select{
+ width:100%;
+ padding:14px;
+ margin:7px 0 13px;
+ background:#090806;
+ border:1px solid #59492b;
+ color:white
+}
+.close{
+ position:absolute;
+ right:20px;
+ top:12px;
+ color:var(--gold);
+ font-size:28px;
+ cursor:pointer
+}
+.seat-title{
+ display:block;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:2px;
+ margin:15px 0
+}
+.seat-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:7px;
+ margin-bottom:20px
+}
+.seat{
+ padding:10px 3px;
+ text-align:center;
+ background:#242016;
+ color:#eee;
+ border:1px solid #64512b;
+ cursor:pointer;
+ font-size:11px
+}
+.seat.aisle{visibility:hidden}
+.seat.selected{
+ background:var(--gold);
+ color:#171107
+}
+.seat.taken{
+ background:#4b2420;
+ color:#9e7770;
+ cursor:not-allowed;
+ border-color:#4b2420
+}
+#result{
+ display:none;
+ margin-top:20px;
+ padding:22px;
+ border:1px dashed var(--gold);
+ color:var(--gold);
+ line-height:1.9
+}
+
+@media(max-width:1000px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .fleet-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+ nav{display:none}
+ .booking-grid{grid-template-columns:1fr 1fr}
+ .experience-grid{grid-template-columns:1fr}
+ .hero-mark{right:-100px;opacity:.5}
+}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ .hero{min-height:620px;padding:80px 7%}
+ section{padding:70px 6%}
+ .booking-wrap{padding:0 5%;margin-top:-35px}
+ .booking{padding:22px}
+ .booking-grid,.cards,.fleet-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .modal-content{padding:25px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="#">MAMOR KÖSTLICH<small>AIRLINES</small></a>
+
+ <nav>
+  <a href="#ziele">Reiseziele</a>
+  <a href="#erlebnis">Kabinen</a>
+  <a href="#flotte">Flotte</a>
+  <a href="#news">Unternehmen</a>
+ </nav>
+
+ <a class="gold-btn" href="#buchung">Flug finden</a>
+</header>
+
+<main>
+
+<div class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Mamor Köstlich Airlines · Est. 2026</div>
+
+  <h1>Beyond<br><span>ordinary.</span><br>Above all.</h1>
+
+  <p>
+   Eine neue Perspektive auf die Welt. Entdecken Sie außergewöhnliche
+   Reiseziele, erstklassigen Komfort und eine neue Definition von Luxus.
+  </p>
+
+  <a class="gold-btn" href="#buchung">Ihre Reise planen →</a>
+ </div>
+
+ <div class="hero-mark">M</div>
+</div>
+
+<div class="booking-wrap" id="buchung">
+ <div class="booking">
+  <h2>Ihre Reise. Ihre Entscheidung.</h2>
+
+  <div class="booking-grid">
+   <div class="field">
+    <label>ABFLUG VON</label>
+    <select id="from">
+     <option>Frankfurt (FRA)</option>
+     <option>München (MUC)</option>
+     <option>Berlin (BER)</option>
+     <option>Hamburg (HAM)</option>
+     <option>Düsseldorf (DUS)</option>
+     <option>Stuttgart (STR)</option>
+     <option>Köln/Bonn (CGN)</option>
+     <option>Zürich (ZRH)</option>
+     <option>Wien (VIE)</option>
+     <option>Amsterdam (AMS)</option>
+     <option>London (LHR)</option>
+     <option>Paris (CDG)</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>REISEZIEL</label>
+    <select id="to">
+     <optgroup label="Europa">
+      <option>London (LHR)</option>
+      <option>Paris (CDG)</option>
+      <option>Rom (FCO)</option>
+      <option>Madrid (MAD)</option>
+      <option>Barcelona (BCN)</option>
+      <option>Amsterdam (AMS)</option>
+      <option>Prag (PRG)</option>
+      <option>Wien (VIE)</option>
+      <option>Stockholm (ARN)</option>
+      <option>Oslo (OSL)</option>
+      <option>Kopenhagen (CPH)</option>
+      <option>Lissabon (LIS)</option>
+      <option>Athen (ATH)</option>
+      <option>Istanbul (IST)</option>
+      <option>Dublin (DUB)</option>
+      <option>Helsinki (HEL)</option>
+      <option>Edinburgh (EDI)</option>
+     </optgroup>
+
+     <optgroup label="Nordamerika">
+      <option>New York (JFK)</option>
+      <option>Los Angeles (LAX)</option>
+      <option>Miami (MIA)</option>
+      <option>San Francisco (SFO)</option>
+      <option>Chicago (ORD)</option>
+      <option>Toronto (YYZ)</option>
+      <option>Vancouver (YVR)</option>
+      <option>Las Vegas (LAS)</option>
+      <option>Boston (BOS)</option>
+      <option>Seattle (SEA)</option>
+      <option>Mexico City (MEX)</option>
+     </optgroup>
+
+     <optgroup label="Südamerika">
+      <option>Rio de Janeiro (GIG)</option>
+      <option>São Paulo (GRU)</option>
+      <option>Buenos Aires (EZE)</option>
+      <option>Santiago (SCL)</option>
+      <option>Lima (LIM)</option>
+     </optgroup>
+
+     <optgroup label="Mittlerer Osten">
+      <option>Dubai (DXB)</option>
+      <option>Doha (DOH)</option>
+      <option>Abu Dhabi (AUH)</option>
+      <option>Riyadh (RUH)</option>
+      <option>Muscat (MCT)</option>
+      <option>Tel Aviv (TLV)</option>
+     </optgroup>
+
+     <optgroup label="Asien">
+      <option>Tokyo (HND)</option>
+      <option>Osaka (KIX)</option>
+      <option>Seoul (ICN)</option>
+      <option>Shanghai (PVG)</option>
+      <option>Beijing (PEK)</option>
+      <option>Hong Kong (HKG)</option>
+      <option>Singapore (SIN)</option>
+      <option>Bangkok (BKK)</option>
+      <option>Kuala Lumpur (KUL)</option>
+      <option>Delhi (DEL)</option>
+      <option>Mumbai (BOM)</option>
+      <option>Bali / Denpasar (DPS)</option>
+      <option>Manila (MNL)</option>
+      <option>Taipei (TPE)</option>
+      <option>Hanoi (HAN)</option>
+      <option>Ho-Chi-Minh-Stadt (SGN)</option>
+     </optgroup>
+
+     <optgroup label="Afrika">
+      <option>Cape Town (CPT)</option>
+      <option>Johannesburg (JNB)</option>
+      <option>Kairo (CAI)</option>
+      <option>Marrakesch (RAK)</option>
+      <option>Nairobi (NBO)</option>
+      <option>Sansibar (ZNZ)</option>
+     </optgroup>
+
+     <optgroup label="Ozeanien">
+      <option>Sydney (SYD)</option>
+      <option>Melbourne (MEL)</option>
+      <option>Auckland (AKL)</option>
+      <option>Brisbane (BNE)</option>
+      <option>Perth (PER)</option>
+     </optgroup>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>ABFLUGDATUM</label>
+    <input type="date" id="date">
+   </div>
+
+   <div class="booking-action">
+    <button class="gold-btn" onclick="openBooking()">Flug suchen →</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section class="destinations" id="ziele">
+ <div class="section-head">
+  <div class="eyebrow">Worldwide destinations</div>
+  <h2>Die Welt wartet auf Sie.</h2>
+  <p>
+   Von pulsierenden Metropolen bis zu außergewöhnlichen Sehnsuchtsorten.
+   Entdecken Sie unsere internationalen Destinationen.
+  </p>
+ </div>
+
+ <div class="filter-bar">
+  <button class="active" onclick="filterCards('all',this)">Alle Ziele</button>
+  <button onclick="filterCards('Europa',this)">Europa</button>
+  <button onclick="filterCards('Amerika',this)">Amerika</button>
+  <button onclick="filterCards('Asien',this)">Asien</button>
+  <button onclick="filterCards('Afrika',this)">Afrika</button>
+  <button onclick="filterCards('Ozeanien',this)">Ozeanien</button>
+ </div>
+
+ <div class="cards" id="destinationCards">
+
+  <!-- NEW YORK -->
+  <article class="card" data-region="Amerika">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1663052721527-0d971e81d257?auto=format&fit=crop&w=1200&q=85"
+     alt="New York Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Dana Andreea Gheorghe ·
+    <a href="https://unsplash.com/photos/a-city-skyline-with-tall-buildings-hgNuIzdOHP8" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>USA · NORDAMERIKA</small>
+    <h3>New York</h3>
+    <p>Manhattan, Broadway und eine Skyline, die niemals schläft.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 899 €</span>
+     <button class="gold-btn" onclick="chooseDestination('New York (JFK)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- PARIS -->
+  <article class="card" data-region="Europa">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85"
+     alt="Paris mit Eiffelturm">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Jad Limcaco ·
+    <a href="https://unsplash.com/photos/eiffel-tower-paris-NT1mJPgni6A" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>FRANKREICH · EUROPA</small>
+    <h3>Paris</h3>
+    <p>Die Stadt der Lichter, Kunst, Kultur und Eleganz.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 249 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Paris (CDG)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- LONDON -->
+  <article class="card" data-region="Europa">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1702419626397-ff331bfe15da?auto=format&fit=crop&w=1200&q=85"
+     alt="London Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Tomasz Zielonka ·
+    <a href="https://unsplash.com/photos/an-aerial-view-of-the-city-of-london-_UR2J4F9K7I" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>VEREINIGTES KÖNIGREICH · EUROPA</small>
+    <h3>London</h3>
+    <p>Historische Architektur, moderne Viertel und britische Lebensart.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 199 €</span>
+     <button class="gold-btn" onclick="chooseDestination('London (LHR)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- ROME -->
+  <article class="card" data-region="Europa">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1791639307456-013109be7b30?auto=format&fit=crop&w=1200&q=85"
+     alt="Rom Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Bruno BD ·
+    <a href="https://unsplash.com/photos/rome-skyline-with-domes-and-rooftops-0hby3bU0Fpk" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>ITALIEN · EUROPA</small>
+    <h3>Rom</h3>
+    <p>Antike Bauwerke, italienische Küche und mediterranes Flair.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 229 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Rom (FCO)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- AMSTERDAM -->
+  <article class="card" data-region="Europa">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1745600117455-d93609ff9fbd?auto=format&fit=crop&w=1200&q=85"
+     alt="Amsterdam Grachten">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Omar Ramadan ·
+    <a href="https://unsplash.com/photos/a-canal-runs-through-amsterdam-with-buildings-SQHx-gsk11g" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>NIEDERLANDE · EUROPA</small>
+    <h3>Amsterdam</h3>
+    <p>Charmante Grachten, historische Häuser und kreative Kultur.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 179 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Amsterdam (AMS)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- SAN FRANCISCO -->
+  <article class="card" data-region="Amerika">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1790731609024-19b605b9ee98?auto=format&fit=crop&w=1200&q=85"
+     alt="Golden Gate Bridge in San Francisco">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Kellen Riggin ·
+    <a href="https://unsplash.com/photos/golden-gate-bridge-in-san-francisco-PKP6017tlxY" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>USA · KALIFORNIEN</small>
+    <h3>San Francisco</h3>
+    <p>Golden Gate Bridge, Küstenlandschaften und kalifornische Kultur.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 949 €</span>
+     <button class="gold-btn" onclick="chooseDestination('San Francisco (SFO)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- MIAMI -->
+  <article class="card" data-region="Amerika">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1690398388394-6a57f7f4fff1?auto=format&fit=crop&w=1200&q=85"
+     alt="Miami Skyline bei Nacht">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Nick Rickert ·
+    <a href="https://unsplash.com/photos/a-city-skyline-is-lit-up-at-night-dS2L5bKTSaM" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>USA · FLORIDA</small>
+    <h3>Miami</h3>
+    <p>Palmen, Strände und eine beeindruckende Skyline am Atlantik.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 899 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Miami (MIA)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- RIO -->
+  <article class="card" data-region="Amerika">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1759968598794-0b4538c44435?auto=format&fit=crop&w=1200&q=85"
+     alt="Rio de Janeiro Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Gustavo Sánchez ·
+    <a href="https://unsplash.com/photos/city-skyline-with-modern-buildings-and-ocean-view-xbtdRe3IJn8" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>BRASILIEN · SÜDAMERIKA</small>
+    <h3>Rio de Janeiro</h3>
+    <p>Traumhafte Küsten, berühmte Strände und brasilianische Lebensfreude.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.099 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Rio de Janeiro (GIG)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- TOKYO -->
+  <article class="card" data-region="Asien">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/Ys-DBJeX0nE.JPG?auto=format&fit=crop&w=1200&q=85"
+     alt="Tokyo Skyline bei Nacht">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Alex Knight ·
+    <a href="https://unsplash.com/photos/skyline-photography-of-cityscape-Ys-DBJeX0nE" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>JAPAN · OSTASIEN</small>
+    <h3>Tokyo</h3>
+    <p>Neonlichter, Tradition und eine faszinierende Megacity.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.199 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Tokyo (HND)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- SINGAPORE -->
+  <article class="card" data-region="Asien">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1771843870291-331498e7b41a?auto=format&fit=crop&w=1200&q=85"
+     alt="Singapore Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Sang Kwak ·
+    <a href="https://unsplash.com/photos/city-skyline-with-waterfront-and-bridge-at-dusk-CKBnqKsaRzE" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>SINGAPUR · SÜDOSTASIEN</small>
+    <h3>Singapore</h3>
+    <p>Futuristische Architektur, Marina Bay und außergewöhnliche Gärten.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.099 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Singapore (SIN)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- SEOUL -->
+  <article class="card" data-region="Asien">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1790768380052-377ffd170fb7?auto=format&fit=crop&w=1200&q=85"
+     alt="Seoul Skyline">
+   </div>
+   <div class="photo-credit">
+    Fotograf: yeojin yun ·
+    <a href="https://unsplash.com/photos/n-seoul-tower-over-seoul-skyline-u7dFX8UCkFI" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>SÜDKOREA · OSTASIEN</small>
+    <h3>Seoul</h3>
+    <p>Moderne Architektur, koreanische Kultur und eine leuchtende Metropole.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.149 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Seoul (ICN)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- CAPE TOWN -->
+  <article class="card" data-region="Afrika">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1795436538204-a814d11266a6?auto=format&fit=crop&w=1200&q=85"
+     alt="Cape Town und Tafelberg">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Brandon Dinwoodie ·
+    <a href="https://unsplash.com/photos/table-mountain-and-ocean-in-cape-town-TQXPJCABCyQ" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>SÜDAFRIKA · AFRIKA</small>
+    <h3>Cape Town</h3>
+    <p>Der Tafelberg, spektakuläre Küsten und einzigartige Natur.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.099 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Cape Town (CPT)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+  <!-- SYDNEY -->
+  <article class="card" data-region="Ozeanien">
+   <div class="card-image">
+    <img loading="lazy"
+     src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=85"
+     alt="Sydney Harbour">
+   </div>
+   <div class="photo-credit">
+    Fotograf: Sung Jin Cho ·
+    <a href="https://unsplash.com/photos/sydney-opera-house-with-city-skyline-in-background-iMxOAz_D1ao" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="card-body">
+    <small>AUSTRALIEN · OZEANIEN</small>
+    <h3>Sydney</h3>
+    <p>Harbour Bridge, Oper und die entspannte Atmosphäre Australiens.</p>
+    <div class="card-bottom">
+     <span class="price">Ab 1.399 €</span>
+     <button class="gold-btn" onclick="chooseDestination('Sydney (SYD)')">Entdecken</button>
+    </div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="experience" id="erlebnis">
+ <div class="section-head">
+  <div class="eyebrow">The art of comfort</div>
+  <h2>Ihre persönliche Reiseklasse.</h2>
+  <p>Jede Reise verdient ihren eigenen Standard.</p>
+ </div>
+
+ <div class="experience-grid">
+  <div class="experience-box">
+   <div class="symbol">✦</div>
+   <h3>Economy</h3>
+   <p>Durchdachter Komfort, moderne Sitze und ein aufmerksamer Service.</p>
+  </div>
+
+  <div class="experience-box">
+   <div class="symbol">◇</div>
+   <h3>Business</h3>
+   <p>Mehr Privatsphäre, großzügige Sitze und ausgewählte Menüs.</p>
+  </div>
+
+  <div class="experience-box">
+   <div class="symbol">♛</div>
+   <h3>First Class</h3>
+   <p>Exklusiver Luxus, persönliche Betreuung und ein außergewöhnliches Reiseerlebnis.</p>
+  </div>
+ </div>
+</section>
+
+<section class="fleet" id="flotte">
+ <div class="section-head">
+  <div class="eyebrow">Engineering excellence</div>
+  <h2>Unsere Flotte.</h2>
+  <p>
+   Eine Auswahl legendärer und moderner Flugzeugtypen der internationalen Luftfahrt.
+  </p>
+ </div>
+
+ <div class="fleet-grid">
+
+  <article class="aircraft">
+   <img loading="lazy"
+    src="https://images.unsplash.com/photo-1778529843832-a86d286df591?auto=format&fit=crop&w=1400&q=85"
+    alt="Passagierflugzeug auf einem Flughafen">
+   <div class="photo-credit">
+    Fotograf: Henry Möllers ·
+    <a href="https://unsplash.com/photos/passenger-airplane-on-an-airport-runway-ready-for-departure-GdY9dxnRFNU" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="aircraft-info">
+    <small>AIRBUS · DOUBLE DECK</small>
+    <h3>Airbus A380-800</h3>
+    <p>
+     Das größte Passagierflugzeug der Flotte. Zwei Passagierdecks
+     und ein außergewöhnliches Langstreckenerlebnis.
+    </p>
+    <div class="specs">ULTRA LONG HAUL · 4 TRIEBWERKE</div>
+   </div>
+  </article>
+
+  <article class="aircraft">
+   <img loading="lazy"
+    src="https://images.unsplash.com/photo-1765019520403-ce081ef089bb?auto=format&fit=crop&w=1400&q=85"
+    alt="Passagierflugzeug im Flug">
+   <div class="photo-credit">
+    Fotograf: Hengfei Yang ·
+    <a href="https://unsplash.com/photos/a-passenger-airplane-flying-in-the-clear-blue-sky-9tH1i-jq2gw" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="aircraft-info">
+    <small>AIRBUS · WIDE BODY</small>
+    <h3>Airbus A350-1000</h3>
+    <p>
+     Ein moderner Langstreckenjet mit effizienter Bauweise,
+     hoher Reichweite und modernster Kabinentechnik.
+    </p>
+    <div class="specs">LONG HAUL · TWIN ENGINE</div>
+   </div>
+  </article>
+
+  <article class="aircraft">
+   <img loading="lazy"
+    src="https://images.unsplash.com/photo-1517260468809-807bfd11d968?auto=format&fit=crop&w=1400&q=85"
+    alt="Kommerzielles Passagierflugzeug im Flug">
+   <div class="photo-credit">
+    Fotograf: Sebastian ·
+    <a href="https://unsplash.com/photos/commercial-airplane-in-flight-7NmWj7F6eoA" target="_blank" rel="noopener">Originalfoto</a> ·
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">Lizenz</a>
+   </div>
+   <div class="aircraft-info">
+    <small>BOEING · WIDE BODY</small>
+    <h3>Boeing 787 Dreamliner</h3>
+    <p>
+     Ein moderner Langstreckenjet mit innovativer Konstruktion
+     und hohem Passagierkomfort.
+    </p>
+    <div class="specs">LONG HAUL · TWIN ENGINE</div>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="fleet-types">
+  <h3>Weitere Flugzeugtypen unserer Flottenplanung</h3>
+  <div class="type-list">
+   <span>Airbus A380-800</span>
+   <span>Airbus A350-1000</span>
+   <span>Airbus A350-900</span>
+   <span>Airbus A330-900neo</span>
+   <span>Airbus A321neo</span>
+   <span>Airbus A320neo</span>
+   <span>Boeing 747-8</span>
+   <span>Boeing 777-300ER</span>
+   <span>Boeing 777-9</span>
+   <span>Boeing 787-9</span>
+   <span>Boeing 787-8</span>
+  </div>
+ </div>
+
+ <div class="fleet-note">
+  <strong>Hinweis zu den Flugzeugbildern:</strong><br>
+  Die Bilder sind allgemeine Flugzeug-Symbolaufnahmen und keine
+  Darstellungen eigener Mamor-Flugzeuge. Sie dienen zur visuellen
+  Präsentation der Flugzeugthemen. Die tatsächlichen Flugzeugtypen
+  sind in der Flottenplanung aufgeführt. Fotografen und Originalquellen
+  stehen direkt unter den Bildern.
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <strong>60+</strong>
+  <span>REISEZIELE</span>
+ </div>
+ <div class="stat">
+  <strong>11</strong>
+  <span>FLUGZEUGTYPEN</span>
+ </div>
+ <div class="stat">
+  <strong>24/7</strong>
+  <span>SERVICE</span>
+ </div>
+ <div class="stat">
+  <strong>2026</strong>
+  <span>GEGRÜNDET</span>
+ </div>
+</section>
+
+<section id="news">
+ <div class="section-head">
+  <div class="eyebrow">Corporate affairs</div>
+  <h2>Neuigkeiten aus dem Hause Mamor.</h2>
+ </div>
+
+ <div class="news-card">
+  <small>05. DEZEMBER 2026 · UNTERNEHMEN</small>
+  <h3>Eine neue Ära des Reisens beginnt.</h3>
+  <p>
+   Mamor Köstlich Airlines präsentiert seinen neuen digitalen Markenauftritt.
+   Mit internationalen Ambitionen, einer modernen Flottenstrategie und
+   einem klaren Fokus auf erstklassige Reiseerlebnisse blickt das Unternehmen
+   in die Zukunft.
+  </p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="footer-top">
+  <div>
+   <h3>Mamor Köstlich Airlines</h3>
+   <p>The art of travel.</p>
+   <p>Ein Unternehmen der Mamor Köstlich Holdings.</p>
+  </div>
+
+  <div>
+   <h3>Entdecken</h3>
+   <p><a href="#ziele">Reiseziele</a></p>
+   <p><a href="#erlebnis">Kabinen</a></p>
+   <p><a href="#flotte">Flotte</a></p>
+   <p><a href="#news">Unternehmen</a></p>
+  </div>
+
+  <div>
+   <h3>Kontakt</h3>
+   <p>Customer Relations</p>
+   <p>service@mamorkoestlich.example</p>
+   <p>International Customer Service</p>
+  </div>
+ </div>
+
+ <div class="footer-bottom">
+  <span>© 2026 Mamor Köstlich Airlines</span>
+  <span>Keine Rechte Vorbehalten ®</span>
+ </div>
+
+ <p class="legal">
+  FIKTIVES UNTERNEHMEN: Mamor Köstlich Airlines ist ein fiktives Webprojekt
+  und keine echte Fluggesellschaft. Es werden keine realen Flüge angeboten.
+  Alle Strecken, Preise, Buchungen, Flugzeuge im fiktiven Flottenbestand und
+  Unternehmensangaben dienen ausschließlich der Demonstration.
+ </p>
+
+ <p class="legal">
+  BILDER: Die Fotos stammen aus den jeweils verlinkten Unsplash-Quellen.
+  Die Fotografen und Originalseiten sind direkt unter den Bildern angegeben.
+  Die Fotografen behalten ihre Rechte an den Bildern. Die Nutzung erfolgt
+  gemäß der <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash-Lizenz</a>.
+ </p>
+</footer>
+
+<div class="modal" id="bookingModal">
+ <div class="modal-content">
+  <span class="close" onclick="closeBooking()">×</span>
+
+  <h2>Ihre Musterbuchung</h2>
+
+  <p style="color:#aaa397;font-size:12px;line-height:1.8;margin-bottom:16px">
+   Erstellen Sie eine unverbindliche Demo-Buchung.
+   Diese ist nicht für echte Flüge gültig.
+  </p>
+
+  <label class="seat-title">PASSAGIERDATEN</label>
+  <input id="passenger" placeholder="Vor- und Nachname" autocomplete="name">
+  <input id="email" type="email" placeholder="E-Mail-Adresse" autocomplete="email">
+
+  <label class="seat-title">REISEKLASSE</label>
+  <select id="travelClass">
+   <option>Economy Class</option>
+   <option>Business Class</option>
+   <option>First Class</option>
+  </select>
+
+  <label class="seat-title">SITZPLATZ AUSWÄHLEN</label>
+  <div class="seat-grid" id="seatGrid"></div>
+
+  <button class="gold-btn" style="width:100%" onclick="createBooking()">
+   Boarding Pass erstellen
+  </button>
+
+  <div id="result"></div>
+ </div>
+</div>
+
+<script>
+const modal=document.getElementById("bookingModal");
+
+let selectedSeat="12A";
+
+const takenSeats=[
+ "2B","3C","5D","7A","8F","10C","11E"
+];
+
+function filterCards(region,button){
+ document.querySelectorAll(".filter-bar button")
+  .forEach(b=>b.classList.remove("active"));
+
+ button.classList.add("active");
+
+ document.querySelectorAll("#destinationCards .card")
+  .forEach(card=>{
+   card.style.display=
+    (region==="all"||card.dataset.region===region)?"":"none";
+  });
+}
+
+function chooseDestination(destination){
+ document.getElementById("to").value=destination;
+
+ document.getElementById("buchung")
+  .scrollIntoView({behavior:"smooth"});
+}
+
+function openBooking(){
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+
+ if(from===to){
+  alert("Abflug und Ziel dürfen nicht identisch sein.");
+  return;
+ }
+
+ modal.style.display="flex";
+ renderSeats();
+}
+
+function closeBooking(){
+ modal.style.display="none";
+}
+
+function renderSeats(){
+ const grid=document.getElementById("seatGrid");
+
+ grid.innerHTML="";
+
+ const letters=["A","B","C","D","E","F"];
+
+ for(let row=1;row<=12;row++){
+  letters.forEach((letter,index)=>{
+
+   if(index===3){
+    const aisle=document.createElement("div");
+    aisle.className="seat aisle";
+    grid.appendChild(aisle);
+   }
+
+   const code=row+letter;
+
+   const seat=document.createElement("button");
+   seat.type="button";
+   seat.className="seat";
+   seat.textContent=code;
+
+   if(takenSeats.includes(code)){
+    seat.classList.add("taken");
+    seat.disabled=true;
+   }
+
+   if(code===selectedSeat){
+    seat.classList.add("selected");
+   }
+
+   seat.onclick=()=>{
+    selectedSeat=code;
+    renderSeats();
+   };
+
+   grid.appendChild(seat);
+  });
+ }
+}
+
+function createBooking(){
+ const passenger=document.getElementById("passenger").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+ const date=document.getElementById("date").value;
+ const travelClass=document.getElementById("travelClass").value;
+
+ if(!passenger||!email||!date){
+  alert("Bitte fülle alle Felder aus.");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Bitte gib eine gültige E-Mail-Adresse ein.");
+  return;
+ }
+
+ if(from===to){
+  alert("Abflug und Ziel dürfen nicht identisch sein.");
+  return;
+ }
+
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ const selectedDate=new Date(date+"T00:00:00");
+
+ if(selectedDate<today){
+  alert("Bitte wähle ein Datum in der Zukunft.");
+  return;
+ }
+
+ const ref="MK-"+Math.random()
+  .toString(36)
+  .substring(2,8)
+  .toUpperCase();
+
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ result.innerHTML=`
+  <strong>✦ MAMOR KÖSTLICH AIRLINES</strong><br>
+  <span style="font-size:10px;letter-spacing:2px">
+   DIGITALER MUSTER BOARDING PASS
+  </span>
+
+  <hr style="border-color:#8f733b;margin:14px 0">
+
+  PASSAGIER: ${escapeText(passenger)}<br>
+  VON: ${escapeText(from)}<br>
+  NACH: ${escapeText(to)}<br>
+  DATUM: ${escapeText(date)}<br>
+  KLASSE: ${escapeText(travelClass)}<br>
+  SITZ: ${escapeText(selectedSeat)}<br>
+  REFERENZ: ${ref}<br>
+
+  <hr style="border-color:#8f733b;margin:14px 0">
+
+  <strong>NICHT FÜR ECHTE FLÜGE GÜLTIG</strong>
+ `;
+
+ result.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
+}
+
+function escapeText(value){
+ return value.replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+window.addEventListener("click",event=>{
+ if(event.target===modal){
+  closeBooking();
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeBooking();
+ }
+});
+
+const dateInput=document.getElementById("date");
+
+const localToday=new Date();
+const year=localToday.getFullYear();
+const month=String(localToday.getMonth()+1).padStart(2,"0");
+const day=String(localToday.getDate()).padStart(2,"0");
+
+dateInput.min=`${year}-${month}-${day}`;
+</script>
+
+</body>
+</html>
